@@ -147,8 +147,12 @@
   const backToTopBtn = document.getElementById("back-to-top-btn");
   const letterHeading = document.getElementById("letter-heading");
 
+  let isOpening = false;
+
   const openLetter = () => {
-    if (!envelopeScreen || !letterView || !openBtn) return;
+    if (isOpening || !envelopeScreen || !letterView || !openBtn) return;
+    isOpening = true;
+    openBtn.disabled = true;
     openBtn.setAttribute("aria-expanded", "true");
 
     const showLetter = () => {
@@ -156,7 +160,9 @@
       envelopeScreen.classList.remove("is-leaving");
       document.body.classList.remove("is-sealed");
       letterView.hidden = false;
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "instant" });
+      isOpening = false;
+      openBtn.disabled = false;
+      window.scrollTo(0, 0);
       if (letterHeading) {
         letterHeading.focus({ preventScroll: true });
       }
@@ -172,11 +178,14 @@
 
   const closeLetter = () => {
     if (!envelopeScreen || !letterView || !openBtn) return;
+    isOpening = false;
+    openBtn.disabled = false;
+    envelopeScreen.classList.remove("is-leaving");
     letterView.hidden = true;
     envelopeScreen.hidden = false;
     document.body.classList.add("is-sealed");
     openBtn.setAttribute("aria-expanded", "false");
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo(0, 0);
     openBtn.focus();
   };
 
