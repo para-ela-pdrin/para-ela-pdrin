@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prévia de Modelos — Escolha seu estilo favorito</title>
+  <meta name="description" content="Explore 3 propostas exclusivas de página romântica pensadas para o celular e escolha o estilo que mais combina com vocês.">
+  <meta property="og:title" content="Prévia de Modelos — Escolha seu estilo favorito">
+  <meta property="og:description" content="Compare os 3 estilos visuais no celular e escolha o modelo ideal. Nomes, datas, fotos e textos serão 100% personalizados na versão final.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --surface: #FFFFFF;
+      --text: #1E1B1A;
+      --muted: #5C5551;
+      --border: rgba(30, 27, 26, 0.1);
+      --accent: #7A2438;
+      --accent-hover: #5D1929;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(24, 18, 16, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(198, 162, 101, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(122, 36, 56, 0.07) 0%, transparent 42%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding: 24px 16px 40px;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hub-header {
+      text-align: center;
+      padding: 8px 4px 26px;
+    }
+
+    .hub-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(122, 36, 56, 0.08);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .hub-title {
+      margin: 14px 0 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.75rem, 6vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text);
+    }
+
+    .hub-instruction {
+      margin: 0 auto;
+      max-width: 48ch;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .model-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(24, 18, 16, 0.11);
+    }
+
+    .card-stage {
+      padding: 18px 18px 16px;
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-editorial {
+      background: linear-gradient(145deg, #FAF6F0 0%, #EFE4D4 100%);
+      color: #2A211F;
+      border-bottom: 1px solid rgba(198, 162, 101, 0.35);
+    }
+
+    .stage-polaroid {
+      background: linear-gradient(145deg, #FFF9FB 0%, #FFE9F1 100%);
+      color: #35232B;
+      border-bottom: 1px solid rgba(217, 72, 114, 0.22);
+    }
+
+    .stage-noturno {
+      background: radial-gradient(circle at 85% 15%, #4A1525 0%, #0F0E13 72%);
+      color: #F5EFEF;
+      border-bottom: 1px solid rgba(226, 180, 166, 0.2);
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .model-number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .stage-noturno .swatches {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      display: inline-block;
+    }
+
+    .stage-noturno .swatch {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .sample-line {
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .sample-editorial {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .sample-polaroid {
+      font-family: "Caveat", cursive;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #BA345B;
+    }
+
+    .sample-noturno {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #E2B4A6;
+    }
+
+    .card-content {
+      padding: 20px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .feature-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 9px 11px;
+      border-radius: 10px;
+      background-color: #F8F6F3;
+      border: 1px solid rgba(30, 27, 26, 0.06);
+    }
+
+    .btn-view {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-view:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-view:active {
+      transform: scale(0.985);
+    }
+
+    .btn-view:focus-visible {
+      outline: 3px solid #C6A265;
+      outline-offset: 2px;
+    }
+
+    .btn-polaroid {
+      background-color: #C93A63;
+    }
+
+    .btn-polaroid:hover {
+      background-color: #A82B50;
+    }
+
+    .btn-noturno {
+      background-color: #1F1B26;
+    }
+
+    .btn-noturno:hover {
+      background-color: #322A3D;
+    }
+
+    .hub-footer {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hub-footer strong {
+      color: var(--text);
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding: 44px 28px 56px;
+      }
+
+      .hub-header {
+        padding-bottom: 36px;
+      }
+
+      .models-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .model-card,
+      .btn-view {
+        transition: none;
+      }
+      .model-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-container">
+    <header class="hub-header">
+      <span class="hub-meta">De Pedro Henrique • XX-XX-2026</span>
+      <h1 class="hub-title">Escolha o estilo da sua declaração</h1>
+      <p class="hub-instruction">
+        Explore as 3 opções abaixo no celular e toque em um modelo para testar a experiência completa.
+      </p>
+    </header>
+
+    <section class="models-grid" aria-label="Opções de estilo disponíveis">
+      <article class="model-card">
+        <div class="card-stage stage-editorial">
+          <div class="stage-top">
+            <span class="model-number">Opção 01</span>
+            <div class="swatches" aria-label="Paleta: creme, bordô e dourado suave">
+              <span class="swatch" style="background-color:#FAF6F0" title="Papel Creme"></span>
+              <span class="swatch" style="background-color:#7A2438" title="Bordô"></span>
+              <span class="swatch" style="background-color:#C6A265" title="Dourado Suave"></span>
+            </div>
+          </div>
+          <p class="sample-line sample-editorial">Para [Nome Dela]</p>
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">Editorial Clássica</h2>
+          <p class="card-desc">
+            Clima de carta atemporal em papel creme, com abertura por envelope lacrado, linha do tempo e assinatura elegante.
+          </p>
+          <div class="feature-note">
+            Experiência: envelope interativo + leitura em folha clássica
+          </div>
+          <a class="btn-view" href="./modelo-1-carta-editorial/index.html">
+            Visualizar Modelo
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="model-card">
+        <div class="card-stage stage-polaroid">
+          <div class="stage-top">
+            <span class="model-number">Opção 02</span>
+            <div class="swatches" aria-label="Paleta: rosa claro, rosa vibrante e pêssego pastel">
+              <span class="swatch" style="background-color:#FFF9FB" title="Rosa Claro"></span>
+              <span class="swatch" style="background-color:#D94872" title="Rosa Afetivo"></span>
+              <span class="swatch" style="background-color:#FAD6C8" title="Pastel"></span>
+            </div>
+          </div>
+          <p class="sample-line sample-polaroid">Oi, [Nome Dela]!</p>
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">Polaroid &amp; Memórias</h2>
+          <p class="card-desc">
+            Visual leve e afetivo em tons pastel, com destaque para a data especial, mural de 5 Polaroids e surpresa animada.
+          </p>
+          <div class="feature-note">
+            Experiência: mural de fotos + botão surpresa com corações
+          </div>
+          <a class="btn-view btn-polaroid" href="./modelo-2-polaroid-memorias/index.html">
+            Visualizar Modelo
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="model-card">
+        <div class="card-stage stage-noturno">
+          <div class="stage-top">
+            <span class="model-number">Opção 03</span>
+            <div class="swatches" aria-label="Paleta: noturno escuro, vinho e rosa-dourado">
+              <span class="swatch" style="background-color:#0F0E13" title="Fundo Noturno"></span>
+              <span class="swatch" style="background-color:#4A1525" title="Vinho"></span>
+              <span class="swatch" style="background-color:#E2B4A6" title="Rosa-Dourado"></span>
+            </div>
+          </div>
+          <p class="sample-line sample-noturno">Sob a luz da nossa história</p>
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">Noturno &amp; Intimista</h2>
+          <p class="card-desc">
+            Dark mode sofisticado em vinho e rosa-dourado, com abertura cinematográfica, citações marcantes e galeria deslizável.
+          </p>
+          <div class="feature-note">
+            Experiência: estética cinema + carrossel tátil no celular
+          </div>
+          <a class="btn-view btn-noturno" href="./modelo-3-noturno-intimista/index.html">
+            Visualizar Modelo
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="hub-footer">
+      <strong>Nota de demonstração:</strong> o nome <strong>[Nome Dela]</strong>, a data <strong>XX-XX-2026</strong>, os textos e os espaços para fotos são apenas exemplos visuais e serão 100% personalizados após a escolha do modelo.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para [Nome Dela] — Polaroid &amp; Memórias</title>
+  <meta name="description" content="Nossas memórias favoritas reunidas por Pedro Henrique para [Nome Dela].">
+  <meta property="og:title" content="Para [Nome Dela] — Nossas Memórias">
+  <meta property="og:description" content="Um álbum especial preparado por Pedro Henrique.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Camada para corações e confetes da surpresa -->
+  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+
+  <!-- Abertura acolhedora -->
+  <header class="hero">
+    <div class="hero-card">
+      <span id="hero-badge" class="hero-badge"></span>
+      <h1 id="hero-title" class="hero-title"></h1>
+      <p id="hero-subtitle" class="hero-subtitle"></p>
+
+      <div class="counter-box" aria-label="Destaque da data especial">
+        <span class="counter-icon" aria-hidden="true">♥</span>
+        <div class="counter-text">
+          <span id="counter-label" class="counter-label"></span>
+          <strong id="counter-value" class="counter-value"></strong>
+          <span id="counter-note" class="counter-note"></span>
+        </div>
+      </div>
+
+      <a id="hero-cta" class="btn-primary" href="#memorias"></a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Galeria Polaroid -->
+    <section id="memorias" class="gallery-section" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <span id="gallery-kicker" class="section-kicker"></span>
+        <h2 id="gallery-title" class="section-title"></h2>
+        <p id="gallery-subtitle" class="section-subtitle"></p>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- Bloco de Declaração -->
+    <section class="declaration-section" aria-labelledby="declaration-title">
+      <article class="note-card">
+        <div class="note-pin" aria-hidden="true"></div>
+        <h2 id="declaration-title" class="note-title"></h2>
+        <div id="declaration-paragraphs" class="note-body"></div>
+        <footer class="note-footer">
+          <span id="declaration-closing" class="note-closing"></span>
+          <strong id="declaration-signature" class="note-signature"></strong>
+          <span id="declaration-date" class="note-date"></span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Surpresa Interativa -->
+    <section class="surprise-section" aria-labelledby="surprise-heading">
+      <h2 id="surprise-heading" class="sr-only">Surpresa especial</h2>
+      <button id="surprise-btn" class="btn-surprise" type="button" aria-expanded="false" aria-controls="surprise-card">
+      </button>
+
+      <div id="surprise-card" class="surprise-card" hidden aria-live="polite">
+        <span class="surprise-heart" aria-hidden="true">♥</span>
+        <h3 id="surprise-title" class="surprise-title"></h3>
+        <p id="surprise-message" class="surprise-message"></p>
+        <p id="surprise-footer" class="surprise-footer"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="site-footer-text"></p>
+  </footer>
+
+  <a class="hub-back-pill" href="../index.html" aria-label="Voltar aos modelos">← Voltar aos modelos</a>
+
+  <script src="./js/content.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

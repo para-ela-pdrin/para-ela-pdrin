@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para [Nome Dela] — Carta Editorial</title>
+  <meta name="description" content="Uma carta especial de Pedro Henrique para [Nome Dela].">
+  <meta property="og:title" content="Para [Nome Dela] — Uma Carta Especial">
+  <meta property="og:description" content="Abra esta carta preparada com carinho por Pedro Henrique.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="is-sealed">
+  <!-- Tela inicial: Envelope / Carta fechada -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Capa da carta">
+    <div class="envelope-frame">
+      <div class="envelope-flap" aria-hidden="true"></div>
+      <div class="envelope-card">
+        <span id="envelope-eyebrow" class="eyebrow"></span>
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="#7A2438" stroke="#C6A265" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="24" stroke="#E5CE9E" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <path d="M32 43.5C32 43.5 20.5 35.8 20.5 27.6C20.5 23.9 23.3 21.2 26.8 21.2C29.1 21.2 31 22.5 32 24.4C33 22.5 34.9 21.2 37.2 21.2C40.7 21.2 43.5 23.9 43.5 27.6C43.5 35.8 32 43.5 32 43.5Z" fill="#FAF6F0"/>
+          </svg>
+        </div>
+        <h1 id="envelope-recipient" class="envelope-title"></h1>
+        <p id="envelope-hint" class="envelope-hint"></p>
+        <div class="envelope-meta">
+          <span id="envelope-date" class="date-stamp"></span>
+        </div>
+        <button id="open-letter-btn" class="btn-primary" type="button" aria-expanded="false" aria-controls="letter-view">
+          Abrir carta
+        </button>
+        <p id="envelope-sender" class="envelope-sender"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo principal da carta -->
+  <main id="letter-view" class="letter-view" hidden>
+    <header class="letter-topbar">
+      <div class="topbar-inner">
+        <span id="topbar-label" class="topbar-label"></span>
+        <button id="close-letter-btn" class="btn-ghost" type="button">
+          Fechar carta
+        </button>
+      </div>
+    </header>
+
+    <article class="letter-sheet" aria-labelledby="letter-heading">
+      <div class="sheet-inner">
+        <header class="sheet-header">
+          <span id="letter-kicker" class="kicker"></span>
+          <h2 id="letter-heading" class="letter-title" tabindex="-1"></h2>
+          <p id="letter-subtitle" class="letter-subtitle"></p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+          </div>
+          <p id="letter-date-line" class="letter-date-line"></p>
+        </header>
+
+        <section id="letter-paragraphs" class="letter-body" aria-label="Texto da declaração"></section>
+
+        <section class="timeline-section" aria-labelledby="timeline-heading">
+          <div class="section-header">
+            <span id="timeline-kicker" class="kicker"></span>
+            <h3 id="timeline-heading" class="section-title"></h3>
+          </div>
+          <ol id="timeline-list" class="timeline-list"></ol>
+        </section>
+
+        <section class="gallery-section" aria-labelledby="gallery-heading">
+          <div class="section-header">
+            <span id="gallery-kicker" class="kicker"></span>
+            <h3 id="gallery-heading" class="section-title"></h3>
+          </div>
+          <div id="photo-grid" class="photo-grid"></div>
+        </section>
+
+        <footer class="letter-footer">
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+          </div>
+          <p id="closing-message" class="closing-message"></p>
+          <p id="signature-phrase" class="signature-phrase"></p>
+          <p id="signature-name" class="signature-name"></p>
+          <p id="signature-date" class="signature-date"></p>
+          <div class="footer-actions">
+            <button id="back-to-top-btn" class="btn-secondary" type="button">Voltar ao topo</button>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <a class="hub-back-pill" href="../index.html" aria-label="Voltar aos modelos">← Voltar aos modelos</a>
+
+  <script src="./js/content.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
