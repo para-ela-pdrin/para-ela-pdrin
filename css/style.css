@@ -1,6 +1,6 @@
 /* =========================================================
-   Modelo 3 — Noturno & Intimista
-   Mobile-first (360px - 430px) -> Tablet/Desktop
+   Para Julia — De Pedro
+   Estética Noturna & Intimista | Mobile-first (360px - 430px)
    ========================================================= */
 
 :root {
@@ -72,6 +72,49 @@ body {
   background: radial-gradient(circle, rgba(226, 180, 166, 0.18) 0%, transparent 72%);
 }
 
+/* ---------- Corações Sutis ao Fundo ---------- */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatHeart var(--heart-duration, 20s) linear var(--heart-delay, 0s) infinite;
+}
+
+.floating-heart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108vh, 0) scale(0.9);
+  }
+  12% {
+    opacity: var(--heart-opacity, 0.16);
+  }
+  50% {
+    transform: translate3d(var(--heart-drift, 16px), 46vh, 0) scale(1);
+  }
+  88% {
+    opacity: var(--heart-opacity, 0.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--heart-drift, 16px) * -0.5), -14vh, 0) scale(1.06);
+  }
+}
+
 /* ---------- Abertura Cinematográfica ---------- */
 .hero {
   position: relative;
@@ -79,22 +122,61 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  padding: 28px 18px;
+  padding: 28px 18px 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(180deg, rgba(74, 21, 37, 0.24) 0%, rgba(15, 14, 19, 0) 65%);
+  background: linear-gradient(180deg, rgba(74, 21, 37, 0.26) 0%, rgba(15, 14, 19, 0) 68%);
 }
 
 .hero-inner {
   width: 100%;
-  max-width: 580px;
+  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
   animation: cinemaFade 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-photo-frame {
+  margin: 0;
+  width: min(68vw, 248px);
+  padding: 8px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(74, 21, 37, 0.22) 100%);
+  border: 1px solid rgba(226, 180, 166, 0.32);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.52),
+    0 0 36px rgba(74, 21, 37, 0.34);
+}
+
+.hero-photo-media {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(226, 180, 166, 0.16);
+}
+
+.hero-photo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 
 @keyframes cinemaFade {
@@ -120,9 +202,9 @@ body {
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 9.5vw, 4rem);
+  font-size: clamp(1.65rem, 6.2vw, 2.75rem);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.16;
   letter-spacing: -0.01em;
   color: var(--text-light);
   word-break: break-word;
@@ -131,13 +213,13 @@ body {
 .hero-subtitle {
   margin: 0;
   max-width: 36ch;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 300;
   color: var(--text-muted);
 }
 
 .hero-meta {
-  margin: 2px 0 4px;
+  margin: 2px 0;
 }
 
 .hero-date {
@@ -194,7 +276,7 @@ body {
   width: 100%;
   max-width: 920px;
   margin: 0 auto;
-  padding: 12px 16px 84px;
+  padding: 16px 16px 64px;
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -254,6 +336,10 @@ body {
   color: var(--text-light);
 }
 
+.quote-text:last-child {
+  margin-bottom: 0;
+}
+
 .quote-tag {
   font-size: 0.76rem;
   letter-spacing: 0.1em;
@@ -308,6 +394,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -345,6 +432,7 @@ body {
 
 .slide-caption {
   padding: 2px 6px 4px;
+  text-align: center;
 }
 
 .slide-caption-text {
@@ -353,6 +441,10 @@ body {
   font-size: 1.25rem;
   line-height: 1.3;
   color: var(--text-light);
+}
+
+.slide-caption-text:last-child {
+  margin-bottom: 0;
 }
 
 .slide-caption-meta {
@@ -460,6 +552,12 @@ body {
   margin-bottom: 0;
 }
 
+.declaration-body p.declaration-highlight,
+.declaration-body p.declaration-highlight strong {
+  font-weight: 600;
+  color: #F4DCD4;
+}
+
 /* ---------- Fechamento Marcante ---------- */
 .closing-card {
   max-width: 620px;
@@ -548,6 +646,25 @@ body {
   }
 }
 
+@media (min-width: 860px) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 44px;
+  }
+
+  .hero-copy {
+    align-items: flex-start;
+  }
+
+  .hero-photo-frame {
+    width: 310px;
+    flex-shrink: 0;
+  }
+}
+
 /* ---------- Acessibilidade: Redução de Movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -558,8 +675,7 @@ body {
   .reveal-on-scroll,
   .btn-luxe,
   .btn-icon,
-  .dot-btn::before,
-  .hub-back-pill {
+  .dot-btn::before {
     animation: none !important;
     transition: none !important;
   }
@@ -572,37 +688,12 @@ body {
   .gallery-track {
     scroll-behavior: auto;
   }
-}
 
-/* ---------- Retorno discreto ao Hub (exibido apenas ao navegar pela vitrine) ---------- */
-.hub-back-pill {
-  position: fixed;
-  left: 14px;
-  bottom: 14px;
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background-color: rgba(23, 20, 29, 0.88);
-  color: var(--rosegold);
-  border: 1px solid rgba(226, 180, 166, 0.35);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 0.15s ease, border-color 0.2s ease;
-}
+  .floating-hearts {
+    display: none;
+  }
 
-.hub-back-pill:hover {
-  border-color: var(--rosegold);
-}
-
-.hub-back-pill:focus-visible {
-  outline: 2px solid var(--rosegold);
-  outline-offset: 2px;
+  .floating-heart {
+    animation: none !important;
+  }
 }
